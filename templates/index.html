@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Recon Agent</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+
+    <div class="container glass-panel">
+        <header>
+            <h1><span class="gradient-text">Bug Bounty</span> Recon Agent</h1>
+            <p class="subtitle">Automated Domain Discovery & Vulnerable Parameter Mapping</p>
+        </header>
+
+        <main>
+            <section class="controls-section glass-card">
+                <h2>New Scan</h2>
+                <form id="scan-form">
+                    <div class="input-group">
+                        <label for="domain">Target Domain</label>
+                        <input type="text" id="domain" name="domain" placeholder="example.com" required
+                            autocomplete="off">
+                    </div>
+
+                    <div class="options-row">
+                        <div class="input-group half">
+                            <label for="threads">Threads</label>
+                            <input type="number" id="threads" name="threads" value="10" min="1" max="50">
+                        </div>
+                        <div class="input-group half">
+                            <label for="max-pages">Max Pages</label>
+                            <input type="number" id="max-pages" name="max-pages" value="200" min="10" max="5000">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="start-btn" class="btn-primary">
+                        Start Reconnaissance <span class="glow"></span>
+                    </button>
+                </form>
+
+                <div id="status-display" class="status-panel hidden">
+                    <div class="status-indicator">
+                        <div class="spinner"></div>
+                        <span id="status-text">Idle</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar infinite-scroll"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section glass-card hidden" id="results-wrapper">
+                <h2>Scan Artifacts <span class="badge" id="artifact-count">0</span></h2>
+                <div class="tabs-container" id="tabs">
+                    <!-- Dynamic Tabs injected by JS -->
+                </div>
+                <div class="file-viewer" id="file-viewer">
+                    <div class="viewer-header">
+                        <div class="header-left">
+                            <span id="current-file-name">Select a file</span>
+                            <button id="download-btn" class="btn-icon hidden" title="Download File">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                                </svg>
+                                Download
+                            </button>
+                        </div>
+                        <span class="file-stats" id="current-file-stats"></span>
+                    </div>
+                    <pre><code id="file-content" class="language-plaintext">No content...</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
